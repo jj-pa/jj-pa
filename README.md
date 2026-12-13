@@ -1,9 +1,5 @@
 # <img src="https://github.com/TheDudeThatCode/TheDudeThatCode/blob/master/Assets/Rocket.gif" width="4%"> Hello World
 
-<strike><a href="https://daily.parkjeongjin.dev/about-me" target="_blank">About Me</a></strike>
-
-<strike><a href="http://blog.jj-pa.net" target="_blank">Blog</a></strike>
-
 ## I'm a Software Engineer
 
 - Never ever stop learning.
