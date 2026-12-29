@@ -11,18 +11,18 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent.parent
 GLYPHS = json.loads((ROOT / "scripts/glyphs.json").read_text(encoding="utf-8"))
 
-# Company and first month, oldest first. Each job ends when the next one starts.
+# Company, logo in scripts/logos and first month, oldest first. Each job ends when the next one starts.
 JOBS = [
-    ("Hansol PNS", 2019, 1),
-    ("Jobis&Villains", 2022, 4),
-    ("APR", 2026, 1),
+    ("Hansol PNS", "hansol-pns", 2019, 1),
+    ("Jobis&Villains", "jobis-villains", 2022, 4),
+    ("APR", "apr", 2026, 1),
 ]
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 THEMES = {
-    "career.svg": {"text": "#1f2328", "muted": "#59636e", "empty": "#eceef6", "from": "#bcc3f2", "mid": "#6f7bdc", "to": "#2b35a0"},
-    "career-dark.svg": {"text": "#f0f6fc", "muted": "#9198a1", "empty": "#1a1f2c", "from": "#4a55b8", "mid": "#7f8af0", "to": "#c3c9ff"},
+    "career.svg": {"text": "#1f2328", "muted": "#59636e", "empty": "#eceef6", "edge": "#d1d9e0", "from": "#bcc3f2", "mid": "#6f7bdc", "to": "#2b35a0"},
+    "career-dark.svg": {"text": "#f0f6fc", "muted": "#9198a1", "empty": "#1a1f2c", "edge": "#ffffff", "from": "#4a55b8", "mid": "#7f8af0", "to": "#c3c9ff"},
 }
-WIDTH = 372
+WIDTH = 392
 LEFT, TOP = 38, 40
 STEP_X, STEP_Y = 17, 15
 SLIP = "M0 0H10.5L14 3.5V11H0Z"
@@ -47,6 +47,13 @@ def text(x, y, value, fill, size, weight="regular", css="l", right=False):
     return f'<g class="{css}" fill="{fill}" transform="translate({x:.2f} {y:.2f}) scale({scale:g})">{"".join(parts)}</g>'
 
 
+def logo(x, y, name, edge):
+    """The white tile keeps the original logo colours readable in the dark theme."""
+    art = (ROOT / f"scripts/logos/{name}.svg").read_text(encoding="utf-8").strip()
+    placed = art.replace("<svg ", f'<svg x="{x}" y="{y}" width="26" height="26" ', 1)
+    return f'<g class="l"><rect x="{x + 0.5}" y="{y + 0.5}" width="25" height="25" rx="6" fill="#fff" stroke="{edge}"/>{placed}</g>'
+
+
 def shade(theme, index):
     """Older jobs are lighter, the current one is the strongest."""
     position = index / (len(JOBS) - 1) * 2
@@ -57,21 +64,21 @@ def shade(theme, index):
 
 
 def periods():
-    for index, (name, year, month) in enumerate(JOBS):
+    for index, (name, image, year, month) in enumerate(JOBS):
         end = "Present"
         if index + 1 < len(JOBS):
-            _, end_year, end_month = JOBS[index + 1]
+            _, _, end_year, end_month = JOBS[index + 1]
             end = f"{MONTHS[end_month - 1]} {end_year}"
-        yield name, year, f"{MONTHS[month - 1]} {year} – {end}"
+        yield name, image, year, f"{MONTHS[month - 1]} {year} – {end}"
 
 
 def draw(theme, today):
-    first_year = JOBS[0][1]
+    first_year = JOBS[0][2]
     years = today.year - first_year + 1
     months = (today.year - first_year) * 12 + today.month
-    starts = [(year - first_year) * 12 + month - 1 for _, year, month in JOBS]
+    starts = [(year - first_year) * 12 + month - 1 for _, _, year, month in JOBS]
     height = TOP + years * STEP_Y + 16
-    label = "; ".join(f"{name}, {period}" for name, _, period in periods())
+    label = "; ".join(f"{name}, {period}" for name, _, _, period in periods())
 
     body = [text(0, 14, "Career", theme["text"], 16, "bold", css="")]
     body.append(text(LEFT, 32, "Jan", theme["muted"], 11))
@@ -93,10 +100,11 @@ def draw(theme, today):
             f'<g transform="translate({x} {y})"><path class="s" fill="{shade(theme, job)}" d="{SLIP}" '
             f'style="--x:{dx:.0f}px;--y:{dy:.0f}px;--r:{turn:.0f}deg;animation-delay:{delay:.2f}s"/></g>'
         )
-    for name, year, period in periods():
+    for name, image, year, period in periods():
         x, y = LEFT + 12 * STEP_X + 13, TOP + (year - first_year) * STEP_Y + 10
-        body.append(text(x, y, name, theme["text"], 13, "bold"))
-        body.append(text(x, y + 14.5, period, theme["muted"], 11.5))
+        body.append(logo(x, y - 10, image, theme["edge"]))
+        body.append(text(x + 33, y, name, theme["text"], 13, "bold"))
+        body.append(text(x + 33, y + 14.5, period, theme["muted"], 11.5))
 
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" viewBox="0 0 {WIDTH} {height}" role="img">'
