@@ -1,22 +1,20 @@
-# <img src="https://github.com/TheDudeThatCode/TheDudeThatCode/blob/master/Assets/Rocket.gif" width="4%"> Hello World
+**Backend Engineer, Product Engineer**
 
-## I'm a Software Engineer
+- End-to-end product development: planning, UI, backend, operations
+- Manual business processes turned into software
+- B2C services from launch to scale
 
-- Never ever stop learning.
-- 🌱 I'm always trying to learn.
+**Tech**
 
-### Languages and Tools:
+<img src="icons/java.svg" alt="" width="16" height="16">&nbsp;Java &nbsp;
+<img src="icons/kotlin.svg" alt="" width="16" height="16">&nbsp;Kotlin &nbsp;
+<img src="icons/spring.svg" alt="" width="16" height="16">&nbsp;Spring&nbsp;Boot &nbsp;
+<picture><source media="(prefers-color-scheme: dark)" srcset="icons/nextjs-dark.svg"><img src="icons/nextjs.svg" alt="" width="16" height="16"></picture>&nbsp;Next.js<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="icons/mysql-dark.svg"><img src="icons/mysql.svg" alt="" width="16" height="16"></picture>&nbsp;MySQL &nbsp;
+<img src="icons/postgresql.svg" alt="" width="16" height="16">&nbsp;PostgreSQL &nbsp;
+<img src="icons/clickhouse.svg" alt="" width="16" height="16">&nbsp;ClickHouse &nbsp;
+<picture><source media="(prefers-color-scheme: dark)" srcset="icons/kafka-dark.svg"><img src="icons/kafka.svg" alt="" width="16" height="16"></picture>&nbsp;Kafka &nbsp;
+<picture><source media="(prefers-color-scheme: dark)" srcset="icons/aws-dark.svg"><img src="icons/aws.svg" alt="" width="16" height="16"></picture>&nbsp;AWS &nbsp;
+<img src="icons/claude-code.svg" alt="" width="16" height="16">&nbsp;Claude&nbsp;Code
 
-[<img align="left" alt="Java" width="26px" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/java/java.png" />][github]
-[<img align="left" alt="SQL" width="26px" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/sql/sql.png" />][github]
-[<img align="left" alt="MongoDB" width="26px" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/mongodb/mongodb.png" />][github]
-[<img align="left" alt="Terminal" width="26px" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/terminal/terminal.png" />][github]
-[<img align="left" alt="Git" width="26px" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/git/git.png" />][github]
-
-<br />
-
----
-
-[github]: https://github.com/jj-pa
-
-[![Gmail Badge](https://img.shields.io/badge/Gmail-d14836?style=flat-square&logo=Gmail&logoColor=white&link=mailto:krap9482@gmail.com)](mailto:krap9482@gmail.com)
+<a href="mailto:krap9482@gmail.com"><img src="icons/gmail.svg" alt="Gmail" width="20"></a>
