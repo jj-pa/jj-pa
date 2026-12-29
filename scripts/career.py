@@ -25,6 +25,8 @@ THEMES = {
 WIDTH = 392
 LEFT, TOP = 38, 40
 STEP_X, STEP_Y = 17, 15
+# Labels sit on the row of the first year, but never further apart than this.
+LABEL_ROWS = 3
 SLIP = "M0 0H10.5L14 3.5V11H0Z"
 STYLE = (
     ".s{transform-origin:7px 5.5px;animation:s .9s cubic-bezier(.2,.8,.2,1) both}"
@@ -100,8 +102,10 @@ def draw(theme, today):
             f'<g transform="translate({x} {y})"><path class="s" fill="{shade(theme, job)}" d="{SLIP}" '
             f'style="--x:{dx:.0f}px;--y:{dy:.0f}px;--r:{turn:.0f}deg;animation-delay:{delay:.2f}s"/></g>'
         )
+    row = 0
     for name, image, year, period in periods():
-        x, y = LEFT + 12 * STEP_X + 13, TOP + (year - first_year) * STEP_Y + 10
+        row = min(year - first_year, row + LABEL_ROWS)
+        x, y = LEFT + 12 * STEP_X + 13, TOP + row * STEP_Y + 10
         body.append(logo(x, y - 10, image, theme["edge"]))
         body.append(text(x + 33, y, name, theme["text"], 13, "bold"))
         body.append(text(x + 33, y + 14.5, period, theme["muted"], 11.5))
