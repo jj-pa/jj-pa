@@ -19,8 +19,8 @@ JOBS = [
 ]
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 THEMES = {
-    "career.svg": {"text": "#1f2328", "muted": "#59636e", "empty": "#eceef6", "edge": "#d1d9e0", "from": "#bcc3f2", "mid": "#6f7bdc", "to": "#2b35a0"},
-    "career-dark.svg": {"text": "#f0f6fc", "muted": "#9198a1", "empty": "#1a1f2c", "edge": "#ffffff", "from": "#4a55b8", "mid": "#7f8af0", "to": "#c3c9ff"},
+    "": {"text": "#1f2328", "muted": "#59636e", "empty": "#eceef6", "edge": "#d1d9e0", "line": "#d1d9e0", "from": "#bcc3f2", "mid": "#6f7bdc", "to": "#2b35a0"},
+    "-dark": {"text": "#f0f6fc", "muted": "#9198a1", "empty": "#1a1f2c", "edge": "#ffffff", "line": "#3d444d", "from": "#4a55b8", "mid": "#7f8af0", "to": "#c3c9ff"},
 }
 WIDTH = 392
 LEFT, TOP = 38, 40
@@ -116,7 +116,17 @@ def draw(theme, today):
     )
 
 
+def divider(theme, today):
+    """Separates Career from Tech, as tall as the calendar."""
+    height = TOP + (today.year - JOBS[0][2] + 1) * STEP_Y
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="29" height="{height}" viewBox="0 0 29 {height}">'
+        f'<path fill="{theme["line"]}" d="M15 2h1V{height}h-1Z"/></svg>\n'
+    )
+
+
 if __name__ == "__main__":
     today = date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else datetime.now(ZoneInfo("Asia/Seoul")).date()
-    for filename, theme in THEMES.items():
-        (ROOT / "images" / filename).write_text(draw(theme, today), encoding="utf-8")
+    for suffix, theme in THEMES.items():
+        (ROOT / f"images/career{suffix}.svg").write_text(draw(theme, today), encoding="utf-8")
+        (ROOT / f"images/divider{suffix}.svg").write_text(divider(theme, today), encoding="utf-8")
